@@ -85,4 +85,21 @@ const d=document.querySelector('.hd');let busy=0;if(!calm)addEventListener('scro
 .c p{font-size:11px;line-height:1.7}
 .c .cal{align-self:flex-end!important;margin-top:auto}
 </style><style>.c img.photo,.c.big img.photo{object-fit:cover;padding:0;background:#0a0606}</style>
-<script>(()=>{const l=JSON.parse(document.getElementById('d').textContent).logo;document.querySelectorAll('.c img').forEach(x=>{if(x.getAttribute('src')!==l)x.classList.add('photo')})})()</script></body></html>
+<script>(()=>{const l=JSON.parse(document.getElementById('d').textContent).logo;document.querySelectorAll('.c img').forEach(x=>{if(x.getAttribute('src')!==l)x.classList.add('photo')})})()</script><style>#lang{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:30;background:#000a;color:#fff;border:1px solid var(--red);border-radius:99px;padding:8px 16px;font:700 13px system-ui}#lang:active{background:var(--red)}</style>
+<button id="lang" type="button">English</button>
+<script>
+(()=>{const T={'الوجبات':'Meals','البرجر':'Burgers','البطاطس':'Fries','المشروبات':'Drinks','الإضافات':'Extras',
+'وجبة حاشي دبل':'Double Hashi Meal','وجبة حسيل دبل':'Double Haseel Meal','حاشي دبل':'Double Hashi','حسيل دبل':'Double Haseel','بطاطس':'Fries','بطاطس جبن':'Cheese Fries','تشيلي فرايز':'Chili Fries','إضافة شريحة لحم':'Extra Patty','هالابينو':'Jalapeño','مخلل':'Pickles','صوص حاشي برجر الخاص':'Hashi Burger Sauce','صوص حاشي برجر الخاص سبايسي':'Spicy Hashi Burger Sauce','صوص جبن':'Cheese Sauce','مشروب':'Soft Drink','ماء':'Water',
+'عادي أو سبايسي. برجر + بطاطس + مشروب.':'Regular or spicy. Burger + fries + drink.',
+'شريحتان من لحم الحاشي المحلي الطازج + شريحتان جبنة + خس + صوصنا الخاص + خبز البطاطس. عادي أو سبايسي.':'Two fresh local young camel patties + two cheese slices + lettuce + our special sauce + potato bun. Regular or spicy.',
+'شريحتان من لحم العجل المحلي الطازج + شريحتان جبنة + خس + صوصنا الخاص + خبز البطاطس. عادي أو سبايسي.':'Two fresh local veal patties + two cheese slices + lettuce + our special sauce + potato bun. Regular or spicy.',
+'بطاطس مبهر.':'Seasoned fries.','بطاطس مبهر + جبنة شيدر الفاخرة + صوص من اختيارك.':'Seasoned fries + premium cheddar + a sauce of your choice.',
+'بطاطس مبهر + جبنة شيدر الفاخرة + صوصنا الخاص + لحم حاشي أو حسيل + هالابينو + مخلل.':'Seasoned fries + premium cheddar + our special sauce + Hashi or Haseel meat + jalapeño + pickles.','235 مل.':'235 ml.',
+'حاشي':'Hashi','برجر':'Burger','الموقع':'Location','واتساب':'WhatsApp','اتصال':'Call','حاشي برجر · More Than Burger':'Hashi Burger · More Than Burger'};
+const tr=s=>{const k=s.trim();if(!k)return s;if(T[k])return s.replace(k,T[k]);return s.replace('أوقات العمل: من 4:30 م إلى 3:30 ص','Opening hours: 4:30 PM to 3:30 AM').replace('ر.س','SAR').replace('سعرة','cal').replace('نفد','Sold out').replace('📍 الموقع','📍 Location').replace('💬 واتساب','💬 WhatsApp').replace('📞 اتصال','📞 Call')};
+const B=document.getElementById('lang'),orig=new Map();let en=false;
+function set(v){en=v;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('script,style,#lang')?2:1});let n;while(n=w.nextNode()){if(!orig.has(n))orig.set(n,n.data);n.data=v?tr(orig.get(n)):orig.get(n)}
+document.documentElement.dir=v?'ltr':'rtl';document.documentElement.lang=v?'en':'ar';B.textContent=v?'العربية':'English';try{localStorage.setItem('lang',v?'en':'ar')}catch(x){}}
+B.onclick=()=>set(!en);try{if(localStorage.getItem('lang')=='en')set(true)}catch(x){}})();
+</script>
+<style>[dir=ltr] .c .cal{align-self:flex-start!important}[dir=ltr] .nv{direction:ltr}[dir=ltr] .c>div{text-align:left}</style></body></html>
